@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaw Gratitude Drop — Candidate Directory</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0d1117;color:#e6edf3;padding:24px}
+h1{font-size:22px;margin-bottom:4px;color:#f0f6fc}
+.sub{font-size:13px;color:#8b949e;margin-bottom:20px}
+.tabs{display:flex;gap:0;margin-bottom:20px;border-bottom:1px solid #30363d}
+.tab{padding:10px 20px;cursor:pointer;color:#8b949e;font-weight:600;font-size:14px;border-bottom:2px solid transparent;transition:all .15s}
+.tab:hover{color:#c9d1d9}
+.tab.active{color:#f0f6fc;border-bottom-color:#58a6ff}
+.tab .count{font-size:11px;background:#30363d;color:#8b949e;padding:1px 6px;border-radius:10px;margin-left:6px}
+.tab.active .count{background:#388bfd33;color:#58a6ff}
+.stats{display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.stat-card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 16px;flex:1;min-width:130px}
+.stat-card .label{font-size:11px;color:#8b949e;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.stat-card .value{font-size:22px;font-weight:700;color:#f0f6fc}
+.scoring-note{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#8b949e;line-height:1.8}
+.scoring-note strong{color:#c9d1d9}
+.bot-note{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px;margin-bottom:20px;font-size:13px;color:#8b949e}
+.bot-note h3{color:#f0f6fc;font-size:15px;margin-bottom:8px}
+.bot-note .hl{color:#d2a8ff;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#161b22;padding:10px 12px;text-align:left;border-bottom:1px solid #30363d;color:#8b949e;font-weight:600;position:sticky;top:0;cursor:pointer;user-select:none;white-space:nowrap}
+th:hover{color:#c9d1d9}
+th .arrow{font-size:11px;margin-left:4px;opacity:0.4}
+th.active .arrow{opacity:1;color:#58a6ff}
+td{padding:9px 12px;border-bottom:1px solid #21262d;vertical-align:middle}
+tr:hover td{background:#161b22}
+td.rank{color:#6e7681;font-size:12px;width:48px}
+td.score-val{font-weight:700;color:#58a6ff}
+a{color:#79c0ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.name{font-size:12px;color:#8b949e;display:block}
+.twitter{font-size:11px;color:#6e7681}
+.badge{font-size:10px;padding:2px 6px;border-radius:10px;font-weight:600;text-transform:uppercase;margin-left:6px;display:inline-block}
+.badge.author{background:#db6d2822;color:#ffa657;border:1px solid #db6d2855}
+.badge.reviewer{background:#388bfd22;color:#79c0ff;border:1px solid #388bfd55}
+.badge.triager{background:#3fb95022;color:#56d364;border:1px solid #3fb95055}
+.badge.community{background:#a371f722;color:#d2a8ff;border:1px solid #a371f755}
+.badge.builder{background:#f778ba22;color:#f778ba;border:1px solid #f778ba55}
+.badge.helper{background:#79c0ff22;color:#a5d6ff;border:1px solid #79c0ff55}
+.badge.contributor{background:#8b949e22;color:#8b949e;border:1px solid #8b949e55}
+.badge.bot{background:#f8514922;color:#f85149;border:1px solid #f8514955}
+.num{text-align:right}
+.la-recent{color:#3fb950;font-size:12px}
+.la-stale{color:#f0883e;font-size:12px}
+.la-none{color:#6e7681;font-style:italic;font-size:12px}
+.la-mid{font-size:12px;color:#c9d1d9}
+.panel{display:none}
+.panel.active{display:block}
+</style>
+</head>
+<body>
+<h1>&#9889; OpenClaw Gratitude Drop &mdash; Candidate Directory</h1>
+<p class="sub">365-day window &middot; Click column headers to sort</p>
+
+<div class="tabs">
+  <div class="tab active" data-panel="humans">&#129489;&#8205;&#128187; Humans <span class="count">1,151</span></div>
+  <div class="tab" data-panel="bots">&#129302; Bots <span class="count">4</span></div>
+</div>
+
+<div id="humans" class="panel active">
+<div class="stats" id="stats-area"></div>
+<div class="scoring-note">
+  <strong>Composite score</strong> = PRs merged &times; 1 + PR reviews &times; 2 + issue comments &times; 0.5<br>
+  <strong>Badges</strong> (first match wins):
+  <span class="badge author">Author</span> 40+ PRs &nbsp;
+  <span class="badge reviewer">Reviewer</span> 10+ reviews &nbsp;
+  <span class="badge community">Community</span> 50+ comments + 10+ PRs &nbsp;
+  <span class="badge triager">Triager</span> 50+ comments &nbsp;
+  <span class="badge builder">Builder</span> 10+ PRs &nbsp;
+  <span class="badge helper">Helper</span> 5+ comments or 3+ reviews &nbsp;
+  <span class="badge contributor">Contributor</span> everyone else
+</div>
+<table><thead><tr>
+  <th>#</th><th>Contributor</th><th>Badge</th>
+  <th class="active" data-col="score" data-tbl="h">Score <span class="arrow">&#9660;</span></th>
+  <th data-col="prs" data-tbl="h">PRs <span class="arrow">&#9660;</span></th>
+  <th data-col="reviews" data-tbl="h">Reviews <span class="arrow">&#9660;</span></th>
+  <th data-col="comments" data-tbl="h">Comments <span class="arrow">&#9660;</span></th>
+  <th data-col="last_active" data-tbl="h">Last Active <span class="arrow">&#9660;</span></th>
+  <th data-col="followers" data-tbl="h">Followers <span class="arrow">&#9660;</span></th>
+</tr></thead><tbody id="tbody-h"></tbody></table>
+</div>
+
+<div id="bots" class="panel">
+<div class="bot-note">
+  <h3>&#129302; The Machines</h3>
+  These automated accounts were filtered from the human gift list but their contribution is real.
+  <span class="hl">Codex Connector alone reviewed more PRs than every human combined.</span>
+  They don't get sats, but they get the leaderboard.
+</div>
+<table><thead><tr>
+  <th>#</th><th>Bot</th><th>Badge</th>
+  <th class="active" data-col="score" data-tbl="b">Score <span class="arrow">&#9660;</span></th>
+  <th data-col="prs" data-tbl="b">PRs <span class="arrow">&#9660;</span></th>
+  <th data-col="reviews" data-tbl="b">Reviews <span class="arrow">&#9660;</span></th>
+  <th data-col="comments" data-tbl="b">Comments <span class="arrow">&#9660;</span></th>
+  <th data-col="last_active" data-tbl="b">Last Active <span class="arrow">&#9660;</span></th>
+<th data-col="controller" data-tbl="b">Controller <span class="arrow">&#9660;</span></th>
+</tr></thead><tbody id="tbody-b"></tbody></table>
+</div>
+
+<script>
+var HUMANS = [{"login": "steipete", "name": "Peter Steinberger", "twitter": "", "followers": 42907, "prs": 103, "reviews": 36, "comments": 1772, "score": 1061.0, "last_active": "2026-03-17"}, {"login": "vincentkoc", "name": "Vincent Koc", "twitter": "", "followers": 783, "prs": 296, "reviews": 29, "comments": 0, "score": 354.0, "last_active": "2026-03-18"}, {"login": "sebslight", "name": "Seb Slight", "twitter": "", "followers": 156, "prs": 55, "reviews": 2, "comments": 576, "score": 347.0, "last_active": "2026-02-23"}, {"login": "thewilloftheshadow", "name": "Shadow", "twitter": "", "followers": 789, "prs": 35, "reviews": 7, "comments": 208, "score": 153.0, "last_active": "2026-03-10"}, {"login": "obviyus", "name": "Ayaan Zaidi", "twitter": "", "followers": 185, "prs": 102, "reviews": 4, "comments": 32, "score": 126.0, "last_active": "2026-03-17"}, {"login": "Takhoffman", "name": "Tak Hoffman", "twitter": "", "followers": 74, "prs": 99, "reviews": 5, "comments": 13, "score": 115.5, "last_active": "2026-03-17"}, {"login": "mbelinky", "name": "Mariano", "twitter": "", "followers": 52, "prs": 88, "reviews": 0, "comments": 0, "score": 88.0, "last_active": "2026-03-09"}, {"login": "vignesh07", "name": "Vignesh", "twitter": "", "followers": 508, "prs": 54, "reviews": 2, "comments": 39, "score": 77.5, "last_active": "2026-03-06"}, {"login": "Sid-Qin", "name": "Sid", "twitter": "", "followers": 13, "prs": 70, "reviews": 0, "comments": 0, "score": 70.0, "last_active": "2026-03-08"}, {"login": "gumadeiras", "name": "Gustavo Madeira Santana", "twitter": "", "followers": 215, "prs": 52, "reviews": 0, "comments": 30, "score": 67.0, "last_active": "2026-03-16"}, {"login": "Glucksberg", "name": "Glucksberg", "twitter": "", "followers": 38, "prs": 43, "reviews": 0, "comments": 33, "score": 59.5, "last_active": "2026-03-03"}, {"login": "quotentiroler", "name": "max", "twitter": "", "followers": 35, "prs": 21, "reviews": 18, "comments": 0, "score": 57.0, "last_active": "2026-02-10"}, {"login": "arosstale", "name": "Artale", "twitter": "", "followers": 63, "prs": 21, "reviews": 14, "comments": 0, "score": 49.0, "last_active": "2026-03-02"}, {"login": "bmendonca3", "name": "Brian Mendonca", "twitter": "", "followers": 3, "prs": 44, "reviews": 2, "comments": 0, "score": 48.0, "last_active": "2026-03-05"}, {"login": "ngutman", "name": "Nimrod Gutman", "twitter": "", "followers": 51, "prs": 43, "reviews": 0, "comments": 9, "score": 47.5, "last_active": "2026-03-17"}, {"login": "tyler6204", "name": "Tyler Yust", "twitter": "", "followers": 239, "prs": 37, "reviews": 1, "comments": 15, "score": 46.5, "last_active": "2026-03-08"}, {"login": "BunsDev", "name": "Val Alexander", "twitter": "", "followers": 577, "prs": 26, "reviews": 9, "comments": 0, "score": 44.0, "last_active": "2026-03-18"}, {"login": "dutifulbob", "name": "Bob", "twitter": "", "followers": 12, "prs": 9, "reviews": 17, "comments": 0, "score": 43.0, "last_active": "2026-03-18"}, {"login": "jalehman", "name": "Josh Lehman", "twitter": "", "followers": 187, "prs": 24, "reviews": 7, "comments": 1, "score": 38.5, "last_active": "2026-03-18"}, {"login": "scoootscooob", "name": "", "twitter": "", "followers": 9, "prs": 37, "reviews": 0, "comments": 0, "score": 37.0, "last_active": "2026-03-18"}, {"login": "mcaxtr", "name": "Marcus Castro", "twitter": "", "followers": 19, "prs": 37, "reviews": 0, "comments": 0, "score": 37.0, "last_active": "2026-03-13"}, {"login": "joshp123", "name": "the sun gif man", "twitter": "", "followers": 0, "prs": 24, "reviews": 0, "comments": 26, "score": 37.0, "last_active": "2026-02-18"}, {"login": "0xRaini", "name": "0xRaini", "twitter": "", "followers": 0, "prs": 21, "reviews": 6, "comments": 0, "score": 33.0, "last_active": "2026-02-12"}, {"login": "sallyom", "name": "Sally O'Malley", "twitter": "", "followers": 97, "prs": 8, "reviews": 12, "comments": 0, "score": 32.0, "last_active": "2026-03-17"}, {"login": "nikolasdehor", "name": "Nikolas Hor", "twitter": "", "followers": 45, "prs": 0, "reviews": 16, "comments": 0, "score": 32.0, "last_active": "2026-02-28"}, {"login": "mukhtharcm", "name": "Muhammed Mukhthar CM", "twitter": "", "followers": 57, "prs": 19, "reviews": 0, "comments": 25, "score": 31.5, "last_active": "2026-03-14"}, {"login": "ademczuk", "name": "Andrew Demczuk", "twitter": "", "followers": 18, "prs": 20, "reviews": 5, "comments": 0, "score": 30.0, "last_active": "2026-03-18"}, {"login": "liuxiaopai-ai", "name": "Liu Xiaopai", "twitter": "", "followers": 399, "prs": 29, "reviews": 0, "comments": 0, "score": 29.0, "last_active": "2026-03-05"}, {"login": "joshavant", "name": "Josh Avant", "twitter": "", "followers": 118, "prs": 28, "reviews": 0, "comments": 0, "score": 28.0, "last_active": "2026-03-18"}, {"login": "altaywtf", "name": "Altay", "twitter": "", "followers": 237, "prs": 24, "reviews": 2, "comments": 0, "score": 28.0, "last_active": "2026-03-16"}, {"login": "mcinteerj", "name": "Jake", "twitter": "", "followers": 11, "prs": 24, "reviews": 0, "comments": 7, "score": 27.5, "last_active": "2026-03-03"}, {"login": "HenryLoenwind", "name": "Henry Loenwind", "twitter": "", "followers": 39, "prs": 6, "reviews": 10, "comments": 0, "score": 26.0, "last_active": "2026-03-16"}, {"login": "osolmaz", "name": "Onur Solmaz", "twitter": "", "followers": 189, "prs": 10, "reviews": 7, "comments": 0, "score": 24.0, "last_active": "2026-03-18"}, {"login": "zerone0x", "name": "zerone0x", "twitter": "", "followers": 110, "prs": 23, "reviews": 0, "comments": 2, "score": 24.0, "last_active": "2026-03-09"}, {"login": "robbyczgw-cla", "name": "Robby", "twitter": "", "followers": 40, "prs": 19, "reviews": 1, "comments": 6, "score": 24.0, "last_active": "2026-02-22"}, {"login": "roshanasingh4", "name": "Roshan Singh", "twitter": "", "followers": 25, "prs": 13, "reviews": 0, "comments": 20, "score": 23.0, "last_active": "2026-01-24"}, {"login": "frankekn", "name": "Frank Yang", "twitter": "", "followers": 18, "prs": 21, "reviews": 0, "comments": 1, "score": 21.5, "last_active": "2026-03-15"}, {"login": "lailoo", "name": "lailoo", "twitter": "", "followers": 13, "prs": 21, "reviews": 0, "comments": 0, "score": 21.0, "last_active": "2026-03-06"}, {"login": "rodrigouroz", "name": "Rodrigo Uroz", "twitter": "", "followers": 37, "prs": 20, "reviews": 0, "comments": 1, "score": 20.5, "last_active": "2026-03-12"}, {"login": "bjesuiter", "name": "Benjamin Jesuiter", "twitter": "", "followers": 46, "prs": 6, "reviews": 2, "comments": 18, "score": 19.0, "last_active": "2026-02-17"}, {"login": "huntharo", "name": "Harold Hunt", "twitter": "", "followers": 22, "prs": 18, "reviews": 0, "comments": 0, "score": 18.0, "last_active": "2026-03-17"}, {"login": "echoVic", "name": "\u9752\u96f2", "twitter": "", "followers": 43, "prs": 18, "reviews": 0, "comments": 0, "score": 18.0, "last_active": "2026-03-05"}, {"login": "shakkernerd", "name": "Shakker", "twitter": "", "followers": 238, "prs": 9, "reviews": 1, "comments": 11, "score": 16.5, "last_active": "2026-03-05"}, {"login": "cpojer", "name": "Christoph Nakazawa", "twitter": "", "followers": 4886, "prs": 3, "reviews": 5, "comments": 7, "score": 16.5, "last_active": "2026-02-17"}, {"login": "onutc", "name": "Onur", "twitter": "", "followers": 56, "prs": 11, "reviews": 1, "comments": 5, "score": 15.5, "last_active": "2026-03-14"}, {"login": "byungsker", "name": "Byungsker", "twitter": "", "followers": 6, "prs": 12, "reviews": 1, "comments": 0, "score": 14.0, "last_active": "2026-03-18"}, {"login": "yinghaosang", "name": "herosan9", "twitter": "", "followers": 5, "prs": 12, "reviews": 1, "comments": 0, "score": 14.0, "last_active": "2026-03-01"}, {"login": "stakeswky", "name": "\u4e0d\u505a\u4e86\u7761\u5927\u89c9", "twitter": "", "followers": 20, "prs": 14, "reviews": 0, "comments": 0, "score": 14.0, "last_active": "2026-03-05"}, {"login": "Clawborn", "name": "Clawborn", "twitter": "", "followers": 9, "prs": 14, "reviews": 0, "comments": 0, "score": 14.0, "last_active": "2026-03-02"}, {"login": "kevinWangSheng", "name": "Shawn", "twitter": "", "followers": 11, "prs": 7, "reviews": 3, "comments": 0, "score": 13.0, "last_active": "2026-03-05"}, {"login": "adam91holt", "name": "", "twitter": "", "followers": 32, "prs": 5, "reviews": 0, "comments": 15, "score": 12.5, "last_active": "2026-02-06"}, {"login": "widingmarcus-cyber", "name": "Marcus Widing", "twitter": "", "followers": 5, "prs": 12, "reviews": 0, "comments": 0, "score": 12.0, "last_active": "2026-03-14"}, {"login": "SamuelHinestrosa", "name": "", "twitter": "", "followers": 0, "prs": 0, "reviews": 6, "comments": 0, "score": 12.0, "last_active": "2026-02-24"}, {"login": "azade-c", "name": "Azade \ud83d\udc10", "twitter": "", "followers": 4, "prs": 7, "reviews": 0, "comments": 9, "score": 11.5, "last_active": "2026-02-14"}, {"login": "xinhuagu", "name": "Xinhua Gu", "twitter": "", "followers": 5, "prs": 11, "reviews": 0, "comments": 0, "score": 11.0, "last_active": "2026-03-13"}, {"login": "odysseus0", "name": "George Zhang", "twitter": "", "followers": 51, "prs": 10, "reviews": 0, "comments": 2, "score": 11.0, "last_active": "2026-03-14"}, {"login": "akramcodez", "name": "Sk Akram", "twitter": "", "followers": 218, "prs": 11, "reviews": 0, "comments": 0, "score": 11.0, "last_active": "2026-03-03"}, {"login": "mudrii", "name": "mudrii", "twitter": "", "followers": 40, "prs": 5, "reviews": 3, "comments": 0, "score": 11.0, "last_active": "2026-03-01"}, {"login": "Lukavyi", "name": "Taras Lukavyi", "twitter": "", "followers": 29, "prs": 8, "reviews": 0, "comments": 6, "score": 11.0, "last_active": "2026-02-28"}, {"login": "christianklotz", "name": "Christian Klotz", "twitter": "", "followers": 62, "prs": 11, "reviews": 0, "comments": 0, "score": 11.0, "last_active": "2026-02-15"}, {"login": "YuriNachos", "name": "Yuri Chukhlib", "twitter": "", "followers": 19, "prs": 9, "reviews": 0, "comments": 4, "score": 11.0, "last_active": "2026-01-30"}, {"login": "dial481", "name": "", "twitter": "", "followers": 1, "prs": 1, "reviews": 0, "comments": 20, "score": 11.0, "last_active": "2026-03-14"}, {"login": "czekaj", "name": "Lucas Czekaj", "twitter": "", "followers": 36, "prs": 5, "reviews": 0, "comments": 11, "score": 10.5, "last_active": "2026-01-26"}, {"login": "hydro13", "name": "Robin Waslander", "twitter": "", "followers": 27, "prs": 6, "reviews": 2, "comments": 0, "score": 10.0, "last_active": "2026-03-12"}, {"login": "coygeek", "name": "Coy Geek", "twitter": "", "followers": 56, "prs": 10, "reviews": 0, "comments": 0, "score": 10.0, "last_active": "2026-03-10"}, {"login": "Ari4ka", "name": "", "twitter": "", "followers": 135, "prs": 0, "reviews": 5, "comments": 0, "score": 10.0, "last_active": "2026-02-10"}, {"login": "Nachx639", "name": "", "twitter": "", "followers": 10, "prs": 8, "reviews": 0, "comments": 3, "score": 9.5, "last_active": "2026-03-13"}, {"login": "mneves75", "name": "Marcus Neves", "twitter": "", "followers": 10, "prs": 5, "reviews": 0, "comments": 9, "score": 9.5, "last_active": "2026-01-15"}, {"login": "davidrudduck", "name": "David Rudduck", "twitter": "", "followers": 8, "prs": 9, "reviews": 0, "comments": 0, "score": 9.0, "last_active": "2026-03-12"}, {"login": "chilu18", "name": "Peter Machona", "twitter": "", "followers": 18, "prs": 9, "reviews": 0, "comments": 0, "score": 9.0, "last_active": "2026-03-02"}, {"login": "asklee-klawd", "name": "", "twitter": "", "followers": 0, "prs": 1, "reviews": 4, "comments": 0, "score": 9.0, "last_active": "2026-02-12"}, {"login": "petter-b", "name": "Petter Blomberg", "twitter": "", "followers": 3, "prs": 6, "reviews": 0, "comments": 6, "score": 9.0, "last_active": "2026-02-06"}, {"login": "ghost", "name": "Deleted user", "twitter": "", "followers": 12205, "prs": 0, "reviews": 0, "comments": 18, "score": 9.0, "last_active": null}, {"login": "RandyVentures", "name": "Randy Ventures", "twitter": "", "followers": 2, "prs": 0, "reviews": 0, "comments": 18, "score": 9.0, "last_active": "2026-01-16"}, {"login": "dlauer", "name": "Dave Lauer", "twitter": "", "followers": 8, "prs": 8, "reviews": 0, "comments": 1, "score": 8.5, "last_active": "2026-01-27"}, {"login": "radek-paclt", "name": "", "twitter": "", "followers": 6, "prs": 2, "reviews": 0, "comments": 13, "score": 8.5, "last_active": "2026-01-18"}, {"login": "pejmanjohn", "name": "Pejman Pour-Moezzi", "twitter": "", "followers": 8, "prs": 8, "reviews": 0, "comments": 0, "score": 8.0, "last_active": "2026-03-10"}, {"login": "grp06", "name": "George Pickett", "twitter": "", "followers": 186, "prs": 6, "reviews": 1, "comments": 0, "score": 8.0, "last_active": "2026-02-10"}, {"login": "conroywhitney", "name": "Conroy Whitney", "twitter": "", "followers": 56, "prs": 3, "reviews": 0, "comments": 10, "score": 8.0, "last_active": "2026-02-01"}, {"login": "CashWilliams", "name": "Cash Williams", "twitter": "", "followers": 29, "prs": 1, "reviews": 2, "comments": 6, "score": 8.0, "last_active": "2026-02-21"}, {"login": "dbhurley", "name": "DBH", "twitter": "", "followers": 171, "prs": 7, "reviews": 0, "comments": 2, "score": 8.0, "last_active": "2026-01-21"}, {"login": "odrobnik", "name": "Oliver Drobnik", "twitter": "", "followers": 1044, "prs": 0, "reviews": 0, "comments": 16, "score": 8.0, "last_active": "2026-03-16"}, {"login": "velvet-shark", "name": "Radek Sienkiewicz", "twitter": "", "followers": 157, "prs": 7, "reviews": 0, "comments": 1, "score": 7.5, "last_active": "2026-03-16"}, {"login": "cash-echo-bot", "name": "Echo", "twitter": "", "followers": 0, "prs": 4, "reviews": 0, "comments": 7, "score": 7.5, "last_active": null}, {"login": "sibbl", "name": "Sebastian Schubotz", "twitter": "", "followers": 93, "prs": 5, "reviews": 0, "comments": 4, "score": 7.0, "last_active": "2026-03-15"}, {"login": "Lanfei", "name": "Jealous", "twitter": "", "followers": 107, "prs": 7, "reviews": 0, "comments": 0, "score": 7.0, "last_active": "2026-03-13"}, {"login": "ImLukeF", "name": "Luke", "twitter": "", "followers": 5, "prs": 5, "reviews": 1, "comments": 0, "score": 7.0, "last_active": "2026-03-14"}, {"login": "openperf", "name": "wangchunyue", "twitter": "", "followers": 21, "prs": 7, "reviews": 0, "comments": 0, "score": 7.0, "last_active": "2026-03-18"}, {"login": "justinhuangcode", "name": "Justin Huang", "twitter": "", "followers": 5, "prs": 7, "reviews": 0, "comments": 0, "score": 7.0, "last_active": "2026-03-08"}, {"login": "gambletan", "name": "Ethan T.", "twitter": "", "followers": 0, "prs": 3, "reviews": 2, "comments": 0, "score": 7.0, "last_active": "2026-03-08"}, {"login": "NaturalTensor", "name": "StingNing", "twitter": "", "followers": 352, "prs": 7, "reviews": 0, "comments": 0, "score": 7.0, "last_active": "2026-03-05"}, {"login": "hclsys", "name": "hcl", "twitter": "", "followers": 2, "prs": 6, "reviews": 0, "comments": 2, "score": 7.0, "last_active": "2026-03-04"}, {"login": "MisterGuy420", "name": "Mr. Guy", "twitter": "", "followers": 3, "prs": 7, "reviews": 0, "comments": 0, "score": 7.0, "last_active": "2026-02-20"}, {"login": "JayMishra-source", "name": "Jay Mishra", "twitter": "", "followers": 2, "prs": 7, "reviews": 0, "comments": 0, "score": 7.0, "last_active": "2026-02-16"}, {"login": "VACInc", "name": "", "twitter": "", "followers": 6, "prs": 3, "reviews": 0, "comments": 8, "score": 7.0, "last_active": "2026-02-15"}, {"login": "pasogott", "name": "", "twitter": "", "followers": 7, "prs": 5, "reviews": 0, "comments": 4, "score": 7.0, "last_active": "2026-01-12"}, {"login": "Wan-ZL", "name": "Zelin Wan", "twitter": "", "followers": 15, "prs": 0, "reviews": 0, "comments": 14, "score": 7.0, "last_active": "2026-01-28"}, {"login": "zknicker", "name": "Zach Knickerbocker", "twitter": "", "followers": 2, "prs": 4, "reviews": 0, "comments": 5, "score": 6.5, "last_active": "2026-01-22"}, {"login": "xkonjin", "name": "", "twitter": "", "followers": 0, "prs": 0, "reviews": 3, "comments": 0, "score": 6.0, "last_active": "2026-03-14"}, {"login": "jnMetaCode", "name": "", "twitter": "", "followers": 136, "prs": 6, "reviews": 0, "comments": 0, "score": 6.0, "last_active": "2026-03-16"}];
+var BOTS = [{"login": "chatgpt-codex-connector", "name": "Codex Connector", "twitter": "", "followers": 0, "prs": 0, "reviews": 1790, "comments": 0, "score": 3580.0, "last_active": "2026-03-18", "controller": "Unknown (private GitHub Org, created Feb 2026)"}, {"login": "greptile-apps", "name": "Greptile", "twitter": "", "followers": 0, "prs": 0, "reviews": 1631, "comments": 0, "score": 3262.0, "last_active": "2026-03-18", "controller": "Greptile (greptile.com) \u2014 AI code review"}, {"login": "copilot-pull-request-reviewer", "name": "GitHub Copilot", "twitter": "", "followers": 0, "prs": 0, "reviews": 117, "comments": 0, "score": 234.0, "last_active": "2026-03-15", "controller": "Unknown (private GitHub Org, bio: \"test\")"}, {"login": "cursor", "name": "Cursor", "twitter": "", "followers": 0, "prs": 0, "reviews": 40, "comments": 0, "score": 80.0, "last_active": "2026-03-17", "controller": "Anysphere \u2014 Cursor AI code editor (cursor.com)"}];
+var sortH={col:"score",asc:false},sortB={col:"score",asc:false};
+
+// Stats
+var gte100=0,gte50=0,gte20=0,active30d=0;
+var cutoff=Date.now()-30*864e5;
+HUMANS.forEach(function(h){if(h.score>=100)gte100++;if(h.score>=50)gte50++;if(h.score>=20)gte20++;if(h.last_active&&new Date(h.last_active).getTime()>=cutoff)active30d++});
+document.getElementById("stats-area").innerHTML=
+  '<div class="stat-card"><div class="label">Total Contributors</div><div class="value">1,151</div></div>'+
+  '<div class="stat-card"><div class="label">Active 30d</div><div class="value">'+active30d+'</div></div>'+
+  '<div class="stat-card"><div class="label">Score &ge; 100</div><div class="value">'+gte100+'</div></div>'+
+  '<div class="stat-card"><div class="label">Score &ge; 50</div><div class="value">'+gte50+'</div></div>'+
+  '<div class="stat-card"><div class="label">Score &ge; 20</div><div class="value">'+gte20+'</div></div>';
+
+function getBadge(r,isBot){
+  if(isBot)return["Bot","bot"];
+  if(r.prs>=40)return["Author","author"];
+  if(r.reviews>=10)return["Reviewer","reviewer"];
+  if(r.comments>=50&&r.prs>=10)return["Community","community"];
+  if(r.comments>=50)return["Triager","triager"];
+  if(r.prs>=10)return["Builder","builder"];
+  if(r.reviews>=3||r.comments>=5)return["Helper","helper"];
+  return["Contributor","contributor"];
+}
+function relTime(iso){
+  if(!iso)return null;
+  var d=Math.floor((Date.now()-new Date(iso).getTime())/864e5);
+  if(d<=0)return"today";if(d===1)return"1d ago";if(d<7)return d+"d ago";
+  var w=Math.floor(d/7);if(w<5)return w+"w ago";return Math.floor(d/30)+"mo ago";
+}
+function esc(s){return s?s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"):""}
+function renderTable(data,tbodyId,st,isBot){
+  var sorted=data.slice().sort(function(a,b){
+    var va=a[st.col],vb=b[st.col];
+    if(va==null)va="";if(vb==null)vb="";
+    if(typeof va==="string"){va=va.toLowerCase();vb=(""+vb).toLowerCase()}
+    if(va<vb)return st.asc?-1:1;if(va>vb)return st.asc?1:-1;return 0;
+  });
+  var tb=document.getElementById(tbodyId);
+  tb.innerHTML=sorted.map(function(r,i){
+    var b=getBadge(r,isBot);
+    var nm=r.name?'<span class="name">'+esc(r.name)+'</span>':"";
+    var tw=r.twitter?'<span class="twitter">\uD835\uDD4F @'+esc(r.twitter)+'</span>':"";
+    var rt=relTime(r.last_active);
+    var days=r.last_active?Math.floor((Date.now()-new Date(r.last_active).getTime())/864e5):999;
+    var lc=!rt?"la-none":days<=14?"la-recent":days>60?"la-stale":"la-mid";
+    var flw=isBot?"":'<td class="num">'+(r.followers?r.followers.toLocaleString():'<span class="la-none">&mdash;</span>')+'</td>';
+    var ctrl=isBot&&r.controller?'<td class="la-mid">'+r.controller+'</td>':'';
+    return '<tr><td class="rank">#'+(i+1)+'</td>'+
+      '<td><a href="https://github.com/'+r.login+'" target="_blank">@'+esc(r.login)+'</a>'+nm+tw+'</td>'+
+      '<td><span class="badge '+b[1]+'">'+b[0]+'</span></td>'+
+      '<td class="score-val num">'+r.score+'</td>'+
+      '<td class="num">'+r.prs+'</td>'+
+      '<td class="num">'+r.reviews+'</td>'+
+      '<td class="num">'+r.comments+'</td>'+
+      '<td class="'+lc+'">'+(rt||"&mdash;")+'</td>'+
+      flw+'</tr>';
+  }).join("");
+}
+document.querySelectorAll(".tab").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("active")});
+    document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("active")});
+    tab.classList.add("active");
+    document.getElementById(tab.dataset.panel).classList.add("active");
+  });
+});
+document.querySelectorAll("th[data-col]").forEach(function(th){
+  th.addEventListener("click",function(){
+    var tbl=th.dataset.tbl;
+    var st=tbl==="h"?sortH:sortB;
+    var col=th.dataset.col;
+    if(st.col===col)st.asc=!st.asc;else{st.col=col;st.asc=false}
+    var hd=th.closest("thead");
+    hd.querySelectorAll("th").forEach(function(h){h.classList.remove("active")});
+    th.classList.add("active");
+    hd.querySelectorAll(".arrow").forEach(function(a){a.textContent="\u25BC"});
+    th.querySelector(".arrow").textContent=st.asc?"\u25B2":"\u25BC";
+    if(tbl==="h")renderTable(HUMANS,"tbody-h",sortH,false);
+    else renderTable(BOTS,"tbody-b",sortB,true);
+  });
+});
+renderTable(HUMANS,"tbody-h",sortH,false);
+renderTable(BOTS,"tbody-b",sortB,true);
+</script>
+</body>
+</html>
